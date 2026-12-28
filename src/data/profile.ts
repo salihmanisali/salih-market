@@ -46,7 +46,7 @@ export const PROFILE = {
   location: "Kocaeli, Türkiye",
   availability: "Danışmanlık & Proje İş Birliklerine Açık",
   email: "salihmanisali@gmail.com",
-  website: "https://salih.info",
+  website: "https://salihefe.info",
   linkedin: "https://www.linkedin.com/in/salih-efe/",
   github: "https://github.com/salihmanisali",
   about:
@@ -130,7 +130,7 @@ export const PROFILE = {
     {
       name: "Kelime Kutusu (hulusi.salihefe.info)",
       period: "2026",
-      organization: "salih.info App Market",
+      organization: "salihefe.info App Market",
       description:
         "56 temalı kelime paketi, sesli telaffuz, test modu ve QR kod ile 2 kişilik yarışma desteği sunan interaktif İngilizce kelime öğrenme uygulaması.",
       url: "https://hulusi.salihefe.info",

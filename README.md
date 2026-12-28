@@ -1,6 +1,6 @@
-# salih.info — Uygulama Marketi & CV
+# salihefe.info — Uygulama Marketi & CV
 
-`salih.info` için geliştirilmiş, veritabanı gerektirmeyen, SEO uyumlu uygulama marketi ve CV/iletişim sitesi. Coolify üzerinde Docker ile self-hosted olarak çalışmak üzere yapılandırılmıştır.
+`salihefe.info` için geliştirilmiş, veritabanı gerektirmeyen, SEO uyumlu uygulama marketi ve CV/iletişim sitesi. Coolify üzerinde Docker ile self-hosted olarak çalışmak üzere yapılandırılmıştır.
 
 ## Özellikler
 
@@ -32,7 +32,7 @@ Uygulama `http://localhost:3000` adresinde çalışır.
 1. Bu projeyi GitHub/GitLab deponuza gönderin.
 2. Coolify panelinde **New Resource → Public/Private Repository** seçin.
 3. **Build Pack** olarak **Dockerfile** seçin.
-4. **Domains** alanına `https://salih.info` yazın.
+4. **Domains** alanına `https://salihefe.info` yazın.
 5. **Ports Exposes** değerini `3000` olarak bırakın.
 6. **Healthcheck** yolunu `/api/health` (Port `3000`) olarak yapılandırın.
 7. **Deploy** butonuna tıklayın.

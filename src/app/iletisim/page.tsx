@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     canonical: "/iletisim",
   },
   openGraph: {
-    title: "Salih Efe — İletişim & CV | salih.info",
+    title: "Salih Efe — İletişim & CV | salihefe.info",
     description:
       "Senior Java Developer & Uygulama Geliştirici. Özgeçmiş, projeler ve iletişim kanalları.",
     url: `${siteConfig.url}/iletisim`,
@@ -363,7 +363,7 @@ export default function ContactCvPage() {
                     className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/70 px-3.5 py-2.5 text-slate-700 transition-colors hover:border-indigo-200 hover:bg-indigo-50/50 hover:text-indigo-700"
                   >
                     <Globe className="h-4 w-4 shrink-0 text-indigo-600" aria-hidden="true" />
-                    <span className="truncate font-medium">salih.info</span>
+                    <span className="truncate font-medium">salihefe.info</span>
                   </Link>
                 </li>
               </ul>

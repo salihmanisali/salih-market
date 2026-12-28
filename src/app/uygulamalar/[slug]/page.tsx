@@ -32,7 +32,7 @@ export async function generateMetadata({
   return {
     title: `${app.name} — ${app.tagline}`,
     description: app.description,
-    keywords: [...app.tags, app.name, app.category, "salih.info"],
+    keywords: [...app.tags, app.name, app.category, "salihefe.info"],
     alternates: {
       canonical: `/uygulamalar/${app.slug}`,
     },

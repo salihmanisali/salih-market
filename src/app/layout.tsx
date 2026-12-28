@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [
-    "salih.info",
+    "salihefe.info",
     "Salih Efe",
     "Salih Manisalı",
     "uygulama marketi",

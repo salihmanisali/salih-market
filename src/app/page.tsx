@@ -24,7 +24,7 @@ export default function HomePage() {
       },
       {
         "@type": "ItemList",
-        name: "salih.info Uygulama Kataloğu",
+        name: "salihefe.info Uygulama Kataloğu",
         numberOfItems: APPS.length,
         itemListElement: APPS.map((app, index) => ({
           "@type": "ListItem",
@@ -67,7 +67,7 @@ export default function HomePage() {
           <div className="max-w-3xl space-y-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-indigo-50/80 px-3.5 py-1 text-xs font-semibold text-indigo-700">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>salih.info • Uygulama Marketi</span>
+              <span>salihefe.info • Uygulama Marketi</span>
             </div>
 
             <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.12]">

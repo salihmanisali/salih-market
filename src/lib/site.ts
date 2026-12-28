@@ -1,7 +1,7 @@
 export const siteConfig = {
-  name: "salih.info",
+  name: "salihefe.info",
   brandTitle: "Salih App Market",
-  url: "https://salih.info",
+  url: "https://salihefe.info",
   locale: "tr_TR",
   language: "tr",
   description:

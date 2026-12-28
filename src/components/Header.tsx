@@ -16,7 +16,7 @@ export function Header() {
         <Link
           href="/"
           className="group flex items-center gap-2.5 text-slate-900 focus:outline-none"
-          aria-label="salih.info ana sayfa"
+          aria-label="salihefe.info ana sayfa"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-sm font-bold text-white shadow-sm shadow-indigo-500/20 transition-transform duration-200 group-hover:scale-105">
             S

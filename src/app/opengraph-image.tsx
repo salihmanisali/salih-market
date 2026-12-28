@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "salih.info — Uygulama Marketi & Dijital Ürünler";
+export const alt = "salihefe.info — Uygulama Marketi & Dijital Ürünler";
 export const size = {
   width: 1200,
   height: 630,
@@ -47,7 +47,7 @@ export default function OpenGraphImage() {
             S
           </div>
           <span style={{ fontSize: "28px", fontWeight: 700, color: "#e0e7ff" }}>
-            salih.info
+            salihefe.info
           </span>
         </div>
 
@@ -85,7 +85,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>🌟 Kelime Kutusu • ve daha fazlası</span>
-          <span>salih.info/iletisim</span>
+          <span>salihefe.info/iletisim</span>
         </div>
       </div>
     ),
