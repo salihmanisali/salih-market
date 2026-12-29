@@ -134,7 +134,7 @@ export const PROFILE = {
       description:
         "56 temalı kelime paketi, sesli telaffuz, test modu ve QR kod ile 2 kişilik yarışma desteği sunan interaktif İngilizce kelime öğrenme uygulaması.",
       url: "https://hulusi.salihefe.info",
-      tags: ["Web App", "EdTech", "Self-Hosted"],
+      tags: ["PWA", "EdTech", "Self-Hosted"],
     },
     {
       name: "Nurlu Kelimeler (tahir.salihefe.info)",

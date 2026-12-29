@@ -24,6 +24,7 @@ export interface AppItem {
   platform: string;
   pricing: "Ücretsiz" | "Freemium" | "Açık Kaynak";
   iconEmoji: string;
+  iconImage?: string;
   accentFrom: string;
   accentTo: string;
   badgeColor: string;
@@ -52,9 +53,10 @@ export const APPS: AppItem[] = [
     url: "https://hulusi.salihefe.info",
     category: "Eğitim",
     status: "live",
-    platform: "Web (Mobil & Masaüstü)",
+    platform: "Web / PWA (Mobil & Masaüstü)",
     pricing: "Ücretsiz",
     iconEmoji: "🌟",
+    iconImage: "/apps/kelime-kutusu.png",
     accentFrom: "#4f46e5",
     accentTo: "#7c3aed",
     badgeColor: "indigo",
@@ -76,12 +78,13 @@ export const APPS: AppItem[] = [
       "Flashcards",
       "QR Yarışma",
       "Sesli Telaffuz",
+      "PWA",
     ],
     highlights: [
       { label: "Kelime Paketi", value: "56 Tema" },
       { label: "Oyun Modu", value: "Tek & 2 Kişilik" },
       { label: "Seslendirme", value: "Normal & Yavaş" },
-      { label: "Erişim", value: "Ücretsiz Web" },
+      { label: "Erişim", value: "Ücretsiz PWA" },
     ],
   },
   {
@@ -98,6 +101,7 @@ export const APPS: AppItem[] = [
     platform: "Web / PWA (Mobil & Masaüstü)",
     pricing: "Ücretsiz",
     iconEmoji: "🌙",
+    iconImage: "/apps/nurlu-kelimeler.png",
     accentFrom: "#0f766e",
     accentTo: "#115e59",
     badgeColor: "teal",

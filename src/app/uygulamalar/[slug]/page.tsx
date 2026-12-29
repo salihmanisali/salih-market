@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -60,6 +61,7 @@ export default async function AppDetailPage({ params }: AppDetailPageProps) {
     name: app.name,
     description: app.longDescription,
     url: app.url,
+    ...(app.iconImage ? { image: `${siteConfig.url}${app.iconImage}` } : {}),
     applicationCategory: "EducationalApplication",
     operatingSystem: "Web",
     inLanguage: "tr-TR",
@@ -101,15 +103,27 @@ export default async function AppDetailPage({ params }: AppDetailPageProps) {
           <div className="border-b border-slate-100 p-6 sm:p-10">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex items-start gap-5">
-                <div
-                  className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl text-4xl shadow-md shadow-indigo-500/20"
-                  style={{
-                    background: `linear-gradient(135deg, ${app.accentFrom}, ${app.accentTo})`,
-                  }}
-                  aria-hidden="true"
-                >
-                  {app.iconEmoji}
-                </div>
+                {app.iconImage ? (
+                  <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl shadow-md ring-1 ring-slate-900/10">
+                    <Image
+                      src={app.iconImage}
+                      alt={`${app.name} uygulama ikonu`}
+                      width={80}
+                      height={80}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl text-4xl shadow-md shadow-indigo-500/20"
+                    style={{
+                      background: `linear-gradient(135deg, ${app.accentFrom}, ${app.accentTo})`,
+                    }}
+                    aria-hidden="true"
+                  >
+                    {app.iconEmoji}
+                  </div>
+                )}
 
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2">

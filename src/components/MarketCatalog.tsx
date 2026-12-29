@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Search,
@@ -160,15 +161,27 @@ export function MarketCatalog({ apps, categories }: MarketCatalogProps) {
                   {/* Sol: İkon & İçerik */}
                   <div className="flex-1 space-y-5">
                     <div className="flex flex-wrap items-start gap-4">
-                      <div
-                        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl shadow-md shadow-indigo-500/15"
-                        style={{
-                          background: `linear-gradient(135deg, ${app.accentFrom}, ${app.accentTo})`,
-                        }}
-                        aria-hidden="true"
-                      >
-                        {app.iconEmoji}
-                      </div>
+                      {app.iconImage ? (
+                        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl shadow-md ring-1 ring-slate-900/10">
+                          <Image
+                            src={app.iconImage}
+                            alt={`${app.name} uygulama ikonu`}
+                            width={64}
+                            height={64}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      ) : (
+                        <div
+                          className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl shadow-md shadow-indigo-500/15"
+                          style={{
+                            background: `linear-gradient(135deg, ${app.accentFrom}, ${app.accentTo})`,
+                          }}
+                          aria-hidden="true"
+                        >
+                          {app.iconEmoji}
+                        </div>
+                      )}
 
                       <div className="min-w-0 flex-1 space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
