@@ -136,6 +136,15 @@ export const PROFILE = {
       url: "https://hulusi.salihefe.info",
       tags: ["Web App", "EdTech", "Self-Hosted"],
     },
+    {
+      name: "Nurlu Kelimeler (tahir.salihefe.info)",
+      period: "2026",
+      organization: "salihefe.info App Market",
+      description:
+        "10 temalı pakette 300 kavram, Osmanlıca hat ve Latin yazımı, sesli telaffuz, bilgi kartları, 4 şıklı test ve QR kod ile 2 kişilik yarışma sunan Osmanlıca – Türkçe kelime öğrenme uygulaması.",
+      url: "https://tahir.salihefe.info",
+      tags: ["PWA", "EdTech", "Osmanlıca", "Self-Hosted"],
+    },
   ] as ProjectItem[],
   education: [
     {

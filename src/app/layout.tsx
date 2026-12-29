@@ -25,6 +25,8 @@ export const metadata: Metadata = {
     "web uygulamaları",
     "Kelime Kutusu",
     "İngilizce kelime oyunu",
+    "Nurlu Kelimeler",
+    "Osmanlıca kelime oyunu",
     "Java Developer",
     "self-hosted uygulamalar",
   ],

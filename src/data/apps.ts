@@ -84,6 +84,50 @@ export const APPS: AppItem[] = [
       { label: "Erişim", value: "Ücretsiz Web" },
     ],
   },
+  {
+    slug: "nurlu-kelimeler",
+    name: "Nurlu Kelimeler",
+    tagline: "Osmanlıca – Türkçe interaktif kelime öğrenme ve yarışma oyunu",
+    description:
+      "10 temalı pakette 300 kavram, Osmanlıca hat ve Latin yazımı, sesli telaffuz, bilgi kartları, 4 şıklı test ve QR kod ile 2 kişilik yarışma sunan ücretsiz Osmanlıca kelime oyunu.",
+    longDescription:
+      "Nurlu Kelimeler, çocuklar ve öğrenciler için Osmanlıca – Türkçe kelime dağarcığını eğlenerek geliştirmek üzere tasarlanmış ücretsiz bir web (PWA) uygulamasıdır. Risale-i Nur terminolojisine odaklanan 10 temalı pakette toplam 300 kelimeyi; Osmanlıca/Arapça hat yazımı, Latin okunuşu, Türkçe anlamı, sesli telaffuz (normal ve yavaş), bilgi kartları, 4 şıklı test modu ve QR kod üzerinden anında 2 kişilik yarışma özellikleriyle sunar.",
+    url: "https://tahir.salihefe.info",
+    category: "Eğitim",
+    status: "live",
+    platform: "Web / PWA (Mobil & Masaüstü)",
+    pricing: "Ücretsiz",
+    iconEmoji: "🌙",
+    accentFrom: "#0f766e",
+    accentTo: "#115e59",
+    badgeColor: "teal",
+    featured: true,
+    releasedAt: "2026",
+    version: "1.0",
+    features: [
+      "10 temalı pakette toplam 300 Risale-i Nur kavramı (İman ve Tevhid, Kâinat ve Yaratılış, Esma ve Sıfatlar, İlim/Akıl/Delil ve daha fazlası)",
+      "Çift yönlü çalışma desteği: Osmanlıca → Türkçe ve Türkçe → Osmanlıca",
+      "Her kelime için Osmanlıca/Arapça hat yazımı, Latin okunuşu, Türkçe anlam ve emoji ipuçları",
+      "Bilgi Kartları (Flashcards), 4 şıklı Test modu ve 10 kelimelik hızlı Karışık Tekrar",
+      "Otomatik seslendirme, normal ve yavaş hızda telaffuz dinleme seçenekleri",
+      "QR kod ile kurulum gerektirmeden anında 2 kişilik yarışma modu",
+    ],
+    tags: [
+      "Osmanlıca",
+      "Kelime Oyunu",
+      "Eğitim",
+      "Risale-i Nur",
+      "Flashcards",
+      "QR Yarışma",
+      "PWA",
+    ],
+    highlights: [
+      { label: "Kelime Havuzu", value: "10 Paket / 300 Kelime" },
+      { label: "Oyun Modu", value: "Tek & 2 Kişilik" },
+      { label: "Yazım", value: "Osmanlıca & Latin" },
+      { label: "Erişim", value: "Ücretsiz PWA" },
+    ],
+  },
 ];
 
 export function getAppBySlug(slug: string): AppItem | undefined {
