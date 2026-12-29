@@ -43,6 +43,24 @@ export async function generateMetadata({
       url: `${siteConfig.url}/uygulamalar/${app.slug}`,
       type: "website",
       locale: siteConfig.locale,
+      ...(app.iconImage
+        ? {
+            images: [
+              {
+                url: app.iconImage,
+                width: 512,
+                height: 512,
+                alt: `${app.name} uygulama ikonu`,
+              },
+            ],
+          }
+        : {}),
+    },
+    twitter: {
+      card: "summary",
+      title: `${app.name} — ${app.tagline}`,
+      description: app.description,
+      ...(app.iconImage ? { images: [app.iconImage] } : {}),
     },
   };
 }
@@ -57,25 +75,46 @@ export default async function AppDetailPage({ params }: AppDetailPageProps) {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: app.name,
-    description: app.longDescription,
-    url: app.url,
-    ...(app.iconImage ? { image: `${siteConfig.url}${app.iconImage}` } : {}),
-    applicationCategory: "EducationalApplication",
-    operatingSystem: "Web",
-    inLanguage: "tr-TR",
-    softwareVersion: app.version ?? "1.0",
-    author: {
-      "@type": "Person",
-      name: siteConfig.author.name,
-      url: `${siteConfig.url}/iletisim`,
-    },
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "TRY",
-    },
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Uygulamalar",
+            item: siteConfig.url,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: app.name,
+            item: `${siteConfig.url}/uygulamalar/${app.slug}`,
+          },
+        ],
+      },
+      {
+        "@type": "SoftwareApplication",
+        name: app.name,
+        description: app.longDescription,
+        url: app.url,
+        ...(app.iconImage ? { image: `${siteConfig.url}${app.iconImage}` } : {}),
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "Web, iOS, Android",
+        inLanguage: "tr-TR",
+        softwareVersion: app.version ?? "1.0",
+        author: {
+          "@type": "Person",
+          name: siteConfig.author.name,
+          url: `${siteConfig.url}/iletisim`,
+        },
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "TRY",
+        },
+      },
+    ],
   };
 
   return (

@@ -31,34 +31,61 @@ export const metadata: Metadata = {
     type: "profile",
     locale: siteConfig.locale,
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Salih Efe — İletişim & CV | salihefe.info",
+    description:
+      "Senior Java Developer & Uygulama Geliştirici. Özgeçmiş, kurumsal projeler ve iletişim kanalları.",
+  },
 };
 
 export default function ContactCvPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    url: `${siteConfig.url}/iletisim`,
-    inLanguage: "tr-TR",
-    mainEntity: {
-      "@type": "Person",
-      name: PROFILE.fullName,
-      alternateName: PROFILE.brandName,
-      jobTitle: PROFILE.title,
-      description: PROFILE.about,
-      email: `mailto:${PROFILE.email}`,
-      url: siteConfig.url,
-      sameAs: [PROFILE.linkedin, PROFILE.github],
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Kocaeli",
-        addressCountry: "TR",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Uygulamalar",
+            item: siteConfig.url,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "İletişim & CV",
+            item: `${siteConfig.url}/iletisim`,
+          },
+        ],
       },
-      alumniOf: {
-        "@type": "CollegeOrUniversity",
-        name: "Kocaeli Üniversitesi",
+      {
+        "@type": "ProfilePage",
+        url: `${siteConfig.url}/iletisim`,
+        inLanguage: "tr-TR",
+        mainEntity: {
+          "@type": "Person",
+          name: PROFILE.fullName,
+          alternateName: PROFILE.brandName,
+          jobTitle: PROFILE.title,
+          description: PROFILE.about,
+          email: `mailto:${PROFILE.email}`,
+          url: siteConfig.url,
+          sameAs: [PROFILE.linkedin, PROFILE.github],
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Kocaeli",
+            addressCountry: "TR",
+          },
+          alumniOf: {
+            "@type": "CollegeOrUniversity",
+            name: "Kocaeli Üniversitesi",
+          },
+          knowsAbout: PROFILE.skills.flatMap((group) => group.items),
+        },
       },
-      knowsAbout: PROFILE.skills.flatMap((group) => group.items),
-    },
+    ],
   };
 
   return (

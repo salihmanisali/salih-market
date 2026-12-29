@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { PwaRegister } from "@/components/PwaRegister";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -12,6 +13,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  applicationName: siteConfig.brandTitle,
+  category: "technology",
   title: {
     default: `${siteConfig.name} — Uygulama Marketi & Dijital Ürünler`,
     template: `%s | ${siteConfig.name}`,
@@ -23,6 +26,7 @@ export const metadata: Metadata = {
     "Salih Manisalı",
     "uygulama marketi",
     "web uygulamaları",
+    "PWA uygulamaları",
     "Kelime Kutusu",
     "İngilizce kelime oyunu",
     "Nurlu Kelimeler",
@@ -33,6 +37,34 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.author.name, url: siteConfig.author.linkedin }],
   creator: siteConfig.author.name,
   publisher: siteConfig.author.name,
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      {
+        url: "/icons/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: siteConfig.name,
+  },
+  formatDetection: {
+    telephone: false,
+  },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
   alternates: {
     canonical: "/",
   },
@@ -70,6 +102,7 @@ export default function RootLayout({
   return (
     <html lang="tr">
       <body className="flex min-h-screen flex-col font-sans text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+        <PwaRegister />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

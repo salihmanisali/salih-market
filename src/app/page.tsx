@@ -4,6 +4,24 @@ import { APPS, getCategories } from "@/data/apps";
 import { MarketCatalog } from "@/components/MarketCatalog";
 import { siteConfig } from "@/lib/site";
 
+const FAQS = [
+  {
+    question: "salihefe.info üzerindeki uygulamalar ücretsiz mi?",
+    answer:
+      "Evet, Kelime Kutusu (İngilizce kelime oyunu) ve Nurlu Kelimeler (Osmanlıca kelime oyunu) dahil tüm eğitim uygulamaları tamamen ücretsiz ve reklamsızdır.",
+  },
+  {
+    question: "Uygulamalar telefona veya bilgisayara kurulabilir mi?",
+    answer:
+      "Evet. Hem salihefe.info marketi hem de tüm uygulamalar PWA (Progressive Web App) uyumludur. Safari'de Paylaş → Ana Ekrana Ekle, Chrome/Edge'de ise Uygulamayı Yükle seçeneğiyle kurulum yapabilirsiniz.",
+  },
+  {
+    question: "2 kişilik yarışma modu nasıl çalışır?",
+    answer:
+      "Kelime Kutusu ve Nurlu Kelimeler uygulamalarında herhangi bir kelime paketinde 2 Kişilik (QR) seçeneğini açarak ekrandaki QR kodu ikinci cihazdan okutabilir, kurulum veya üyelik gerektirmeden yarışabilirsiniz.",
+  },
+] as const;
+
 export default function HomePage() {
   const categories = getCategories();
 
@@ -36,13 +54,25 @@ export default function HomePage() {
             name: app.name,
             description: app.description,
             url: app.url,
+            ...(app.iconImage ? { image: `${siteConfig.url}${app.iconImage}` } : {}),
             applicationCategory: "EducationalApplication",
-            operatingSystem: "Web",
+            operatingSystem: "Web, iOS, Android",
             offers: {
               "@type": "Offer",
               price: "0",
               priceCurrency: "TRY",
             },
+          },
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
           },
         })),
       },
@@ -157,6 +187,31 @@ export default function HomePage() {
         className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8"
       >
         <MarketCatalog apps={APPS} categories={categories} />
+
+        {/* Sıkça Sorulan Sorular (SEO + Kullanıcı Rehberi) */}
+        <section
+          aria-labelledby="sss-heading"
+          className="mt-14 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8"
+        >
+          <h2
+            id="sss-heading"
+            className="text-xl font-bold tracking-tight text-slate-900"
+          >
+            Sıkça Sorulan Sorular
+          </h2>
+          <dl className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {FAQS.map((faq) => (
+              <div key={faq.question} className="space-y-1.5">
+                <dt className="text-sm font-bold text-slate-900">
+                  {faq.question}
+                </dt>
+                <dd className="text-sm leading-relaxed text-slate-600">
+                  {faq.answer}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
         {/* Alt Çağrı Kartı */}
         <section
