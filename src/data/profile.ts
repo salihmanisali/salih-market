@@ -145,6 +145,15 @@ export const PROFILE = {
       url: "https://tahir.salihefe.info",
       tags: ["PWA", "EdTech", "Osmanlıca", "Self-Hosted"],
     },
+    {
+      name: "ÖdevBot (odevbot.salihefe.info)",
+      period: "2026",
+      organization: "salihefe.info App Market",
+      description:
+        "Telegram sınıf gruplarındaki ödev ve duyuruları Gemini Flash AI ve n8n ile otomatik ayrıştıran, Java 25 / Spring Boot 4 / PostgreSQL tabanlı, KVKK uyumlu sınıf ödev takip ve raporlama asistanı.",
+      url: "https://odevbot.salihefe.info",
+      tags: ["Java 25", "Spring Boot", "Gemini AI", "n8n", "PostgreSQL"],
+    },
   ] as ProjectItem[],
   education: [
     {

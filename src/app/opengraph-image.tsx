@@ -84,7 +84,7 @@ export default function OpenGraphImage() {
             color: "#a5b4fc",
           }}
         >
-          <span>🌟 Kelime Kutusu • 🌙 Nurlu Kelimeler</span>
+          <span>🌟 Kelime Kutusu • 🌙 Nurlu Kelimeler • 📚 ÖdevBot</span>
           <span>salihefe.info/iletisim</span>
         </div>
       </div>

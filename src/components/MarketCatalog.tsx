@@ -8,6 +8,7 @@ import {
   ExternalLink,
   ArrowRight,
   CheckCircle2,
+  Code2,
   Sparkles,
   Globe,
   X,
@@ -297,6 +298,18 @@ export function MarketCatalog({ apps, categories }: MarketCatalogProps) {
                       <span>Detayları İncele</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
+
+                    {app.githubUrl && (
+                      <a
+                        href={app.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200/80 bg-slate-50/70 px-4 py-2.5 text-xs font-semibold text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900"
+                      >
+                        <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>GitHub Kaynak Kodu</span>
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>

@@ -5,9 +5,12 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   CheckCircle2,
+  Code2,
+  Cpu,
   ExternalLink,
   Globe,
   Layers,
+  Lightbulb,
   Tag,
 } from "lucide-react";
 import { APPS, getAppBySlug } from "@/data/apps";
@@ -209,6 +212,19 @@ export default async function AppDetailPage({ params }: AppDetailPageProps) {
                   {app.url}
                 </a>
               </span>
+              {app.githubUrl && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Code2 className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                  <a
+                    href={app.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-indigo-600 hover:underline"
+                  >
+                    GitHub (Açık Kaynak)
+                  </a>
+                </span>
+              )}
               <span className="inline-flex items-center gap-1.5">
                 <Layers className="h-4 w-4 text-slate-400" aria-hidden="true" />
                 {app.platform}
@@ -262,6 +278,94 @@ export default async function AppDetailPage({ params }: AppDetailPageProps) {
                 ))}
               </ul>
             </section>
+
+            {app.problem && (
+              <section className="space-y-3 border-t border-slate-100 pt-6">
+                <div className="flex items-center gap-2">
+                  <Lightbulb
+                    className="h-4 w-4 text-amber-500"
+                    aria-hidden="true"
+                  />
+                  <h2 className="text-lg font-bold text-slate-900">
+                    Çözdüğü Problem
+                  </h2>
+                </div>
+                <p className="rounded-2xl border border-amber-100 bg-amber-50/50 p-4 text-sm leading-relaxed text-slate-700 sm:text-base">
+                  {app.problem}
+                </p>
+              </section>
+            )}
+
+            {app.architectureSteps && app.architectureSteps.length > 0 && (
+              <section className="space-y-4 border-t border-slate-100 pt-6">
+                <div className="space-y-1.5">
+                  <div className="flex items-center gap-2">
+                    <Cpu
+                      className="h-4 w-4 text-indigo-600"
+                      aria-hidden="true"
+                    />
+                    <h2 className="text-lg font-bold text-slate-900">
+                      Çözüm Yaklaşımı &amp; Mimari
+                    </h2>
+                  </div>
+                  {app.architectureIntro && (
+                    <p className="text-sm leading-relaxed text-slate-600">
+                      {app.architectureIntro}
+                    </p>
+                  )}
+                </div>
+
+                <ol className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                  {app.architectureSteps.map((step, index) => (
+                    <li
+                      key={step.title}
+                      className="rounded-2xl border border-slate-200/80 bg-slate-50/60 p-4 space-y-1.5"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">
+                          {index + 1}
+                        </span>
+                        <h3 className="text-sm font-bold text-slate-900">
+                          {step.title}
+                        </h3>
+                      </div>
+                      <p className="text-sm leading-relaxed text-slate-600">
+                        {step.description}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+
+            {app.techStack && app.techStack.length > 0 && (
+              <section className="space-y-4 border-t border-slate-100 pt-6">
+                <div className="flex items-center gap-2">
+                  <Code2
+                    className="h-4 w-4 text-indigo-600"
+                    aria-hidden="true"
+                  />
+                  <h2 className="text-lg font-bold text-slate-900">
+                    Teknoloji Yığını (Tech Stack)
+                  </h2>
+                </div>
+                <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {app.techStack.map((item) => (
+                    <div
+                      key={item.layer}
+                      className="rounded-xl border border-slate-100 bg-slate-50/70 p-4"
+                    >
+                      <dt className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+                        {item.layer}
+                      </dt>
+                      <dd className="mt-1 text-sm leading-relaxed text-slate-700">
+                        {item.details}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
 
             <section className="space-y-3 border-t border-slate-100 pt-6">
               <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
